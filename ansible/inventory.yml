@@ -1,0 +1,16 @@
+---
+linux:  # Группа хостов
+  children:  # Обозначение, что будет подгруппа хостов
+    nginx:  # Имя подгруппы хостов
+      hosts:  # Узлы группы
+        vm1:
+          ansible_host: 158.160.195.181
+        vm2:
+          ansible_host: 158.160.177.234
+        vm3:
+          ansible_host: 158.160.203.215
+  vars:  # Переменные, доступные или используемые для всех подгрупп
+    connection_protocol: ssh  # тип подключения
+    ansible_become: true  
+    ansible_ssh_private_key_file: "/home/fidanuka1/.ssh/id_rsa"
+

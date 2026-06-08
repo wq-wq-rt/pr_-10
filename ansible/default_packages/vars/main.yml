@@ -1,0 +1,16 @@
+--- 
+# vars file for default_packages
+packages_to_install:
+  - nginx
+  - net-tools
+  - dnsutils
+  - zabbix-agent
+  - rsync
+  - mc
+  - curl
+  - wget
+  - software-properties-common
+  - parted
+  - openssh-server
+zbx_server_addr:
+  - 127.0.0.1

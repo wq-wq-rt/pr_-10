@@ -1,0 +1,34 @@
+--- 
+- name: Установка стандартных пакетов
+  hosts: all
+  become: yes
+  roles:
+    - role: default_packages
+  tags:
+    - install_packages
+
+- name: Установка и настройка nginx c кастомной страницей
+  hosts: nginx # Будет работать на узлах в группе nginx
+  become: yes
+  roles:
+    - role: nginx_custom
+  tags:
+    - nginx_custom
+- hosts: all
+  become: yes
+  vars:
+    backend_ips: "{{ groups['all'] | map('extract', hostvars, 'ansible_host') | reject('equalto', ansible_host) | list }}"
+  roles:
+    - role: proxy_nginx
+      vars:
+        target_ips: "{{ backend_ips }}"
+- name: Configure Nginx proxy
+  hosts: all
+  become: yes
+  vars:
+    backend_ips1: "{{ groups['all'] | map('extract', hostvars, 'ansible_host') | list }}"
+  roles:
+    - role: proxy_nginx
+      vars:
+        target_ips: "{{ backend_ips1 }}"
+  

@@ -1,0 +1,12 @@
+upstream backend {
+{% for ip in target_ips %}
+    server {{ ip }}:80;
+{% endfor %}
+}
+
+server {
+    listen {{ ansible_default_ipv4.address }}:3000;
+    location / {
+        proxy_pass http://backend;
+    }
+}
